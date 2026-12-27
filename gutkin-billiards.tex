@@ -1,0 +1,221 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,geometry,booktabs}
+\usepackage{xcolor,fancyhdr,titlesec,enumitem}
+\usepackage{tikz}
+\usepackage{hyperref}
+\geometry{left=1.05in,right=1.05in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=19pt,footskip=30pt}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{rust}{HTML}{994123}
+\definecolor{slate}{HTML}{435E6C}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={A single Fourier mode for a constant-angle billiard},
+pdfauthor={Nicholas Perry},pdfsubject={Mathematical billiards and capillary floating}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink}Constant-angle billiards}
+\fancyhead[R]{\small\scshape\color{ink}N. Perry}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\newtheoremstyle{paper}{7pt plus 1pt}{6pt plus 1pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\M}{\operatorname{M}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\note}{\par\medskip\noindent{\small\textit{Preparation.} AI assistance was used for mathematical development, drafting and verification. This is a research draft for independent review.}\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlist{leftmargin=1.9em,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}A single Fourier mode for a\\[3pt] constant-angle billiard\par}
+\vspace{9pt}
+{\large Nicholas Perry\par}
+\vspace{3pt}
+{\small Independent researcher, Council Bluffs, Iowa, USA\\
+\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\quad$\cdot$\quad 26 December 2026}
+\end{center}
+\begin{abstract}
+For a fixed $0<\delta<\pi/2$ there is at most one integer $n>1$ such that $\tan(n\delta)=n\tan\delta$. This proves the two equivalent conjectures in \S8.2 of Gutkin's work on capillary floating. A putative common root of two polynomials has all its complex conjugates on the unit circle. At a suitable prime exactly one conjugate lies outside the unit disc. Following that conjugate in both equations forces the indices far apart, while the product over all conjugates rules out such a separation.
+\end{abstract}
+
+\section{The shape of the table}
+Consider a smooth strictly convex planar billiard table with positive curvature. Suppose that every ray leaving the boundary at an angle $\delta$ to the positive tangent hits the boundary at the same angle to the next tangent. Reversing the direction exchanges $\delta$ and $\pi-\delta$. We exclude the right angle, where curves of constant width occur.
+
+\begin{theorem}\label{th:shape}
+Fix $0<\delta<\pi/2$. There is at most one integer $n>1$ satisfying
+\begin{equation}\label{eq:tan}
+                         \tan(n\delta)=n\tan\delta.
+\end{equation}
+If there is none, only discs have the stated property. Otherwise $n\ge4$ and the noncircular tables are exactly those with radius of curvature
+\[
+              \rho(t)=R(1+\lambda\cos(n(t-t_0))),
+              \qquad R>0,\quad 0<\lambda<1,
+\]
+where $t$ is the outward normal angle. Up to similarity, only $\lambda$ varies.
+\end{theorem}
+
+Gutkin \cite[Theorem 1 and Lemma 2]{G} proved the Fourier criterion for such tables. His Conjectures 1 and 2 ask whether two distinct indices can occur at one angle, in polynomial and trigonometric form respectively. The resulting single-mode classification was conditional in \cite[\S9]{G}. His correspondence with planar capillary floating gives the same restriction in the Finn--Young problem at contact angle $\pi-\delta$.
+
+Borisov, Filaseta, Lam and Trifonov \cite{B} trace the common-root question to 1991. They give the unit-circle argument, study the exceptional $p$-adic roots in their factorization analysis and prove a stronger irreducibility statement for a density-one set of indices. Gutkin \cite[Proposition 7]{G} deduces disjointness for almost all pairs. Cyr \cite{C} excludes rational $\delta/\pi$ for $0<\delta<\pi/2$, settling the third conjecture in the geometric range. Bialy \cite[p.~1]{Bi} restates the uniqueness conjecture. Ferreira and Ribas \cite{FR} prove that each such $\delta/(2\pi)$ is transcendental and Diophantine. Here we compare two indices at the \emph{same} exceptional conjugate and use the product over its orbit. The general irreducibility conjecture lies outside the scope of this argument.
+
+\newpage
+\section{The common-root obstruction}
+For $k\ge2$ let $g_k=\gcd(k-1,k+1)$, $a_k=(k-1)/g_k$, $b_k=(k+1)/g_k$ and
+\[
+          P_k(X)=a_k(X^{k+1}-1)-b_k(X^k-X).
+\]
+These are primitive versions of Gutkin's polynomials. For $z=e^{2it}$,
+\begin{align*}
+ \frac{g_kP_k(z)}{2i e^{i(k+1)t}}
+ &=(k-1)\sin((k+1)t)-(k+1)\sin((k-1)t)\\
+ &=2(k\cos(kt)\sin t-\sin(kt)\cos t).
+\end{align*}
+Thus a root with $0<t<\pi/2$ is exactly a solution of \eqref{eq:tan} for index $k$.
+
+\begin{lemma}\label{lem:arch}
+All roots of $P_k$ have modulus one. The root $1$ has multiplicity three. The root $-1$ occurs only for odd $k$ and is then simple. Every other root has a primitive minimal polynomial with positive leading coefficient $A\ge2$ and degree $d\le k-2$.
+\end{lemma}
+\begin{proof}
+The value and first two derivatives vanish at $1$, while $P_k'''(1)=k(k^2-1)/g_k$. On $(0,\pi)$ the function $\sin(kt)/\sin t$ has $k-1$ distinct zeros. Its derivative vanishes between consecutive zeros, giving $k-2$ distinct roots $e^{2it}$ of $P_k$. This accounts for the entire degree. Substitution settles $-1$. In particular $k=2,3$ give no other roots.
+
+If a remaining root $z$ were integral, the identity
+$a_k(z^{k+1}-1)=b_k(z^k-z)$ and coprimality would make $(z^{k+1}-1)/b_k$ integral. Every complex image has modulus at most $2/b_k<1$ since $k\ge4$. Its norm forces it to vanish. Then $z^{k+1}=z^{k-1}=1$, impossible here. The degree bound follows on removing $(X-1)^3$.
+\end{proof}
+
+\begin{lemma}\label{lem:local}
+Let $F$ be the primitive minimal polynomial of a root other than $\pm1$, with leading coefficient $A>0$. For each prime $p\mid A$, there is exactly one root $y$ of $F$ in $\overline{\Q}_p$ with $v_p(y)<0$, where $v_p(p)=1$. For \emph{every} $k$ with $F\mid P_k$, this same root satisfies
+\begin{equation}\label{eq:val}
+        -v_p(y)=v_p(A)=v_p(a_k)=e,\qquad
+        v_p(b_k-a_k y)=(k-1)e.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $v=v_p$. For a primitive integral polynomial of leading coefficient $A$ the sum of $\max(0,-v(y))$ over its roots with multiplicity is $v(A)$. This follows by factoring into linear factors and using multiplicativity of the maximum $p$-adic coefficient norm. To see multiplicativity, normalize each factor to have maximum coefficient norm one and reduce modulo the maximal ideal. The product of the nonzero reductions is nonzero.
+
+Consequently there is at least one such $y$. Put $e=-v(y)>0$. The equation
+\[
+            b_k-a_k y=y^{-k}(b_k y-a_k)
+\]
+gives $v(b_k-a_k y)\ge(k-1)e>0$. Thus $p\mid a_k$, so $b_k$ is a unit and cancellation forces $v(a_k)=e$. Now $v(b_k y-a_k)=-e$, giving equality. Since $A\mid a_k$ by Gauss's lemma, the one term $e$ accounts for the entire sum $v(A)$. This also proves uniqueness.
+\end{proof}
+
+\newpage
+\section{Comparing two indices}
+\begin{proof}[Proof of Theorem~\ref{th:shape}]
+Suppose $P_n,P_m$ share a root other than $\pm1$, where $4\le n<m$. Its primitive minimal polynomial $F$ divides both, with $A,d$ as in Lemma~\ref{lem:arch}. For each $p\mid A$, use Lemma~\ref{lem:local} in the identity
+\[
+  a_m(b_n-a_ny)-a_n(b_m-a_my)=\frac{2(m-n)}{g_mg_n}.
+\]
+The valuations on the left are $ne$ and $me$, so the valuation of the right side is exactly $ne$. Hence $A^n$ divides the right side. If $A$ is odd we can cancel the factor two after clearing denominators. If $A$ is even then $a_n,a_m$ are even, so both indices are odd and $g_m=g_n=2$. In either case
+\begin{equation}\label{eq:gap}
+                           m-n\ge A^n\ge 2^n.
+\end{equation}
+
+Now consider the nonzero integer
+\[
+       J=a_m^d F(b_m/a_m)= A\prod_{F(z)=0}(b_m-a_m z).
+\]
+At $p\mid A$ the exceptional factor contributes $(m-1)e$ and all others are units. Thus $A^m\mid J$. Over $\C$, every factor has modulus at most $a_m+b_m\le2m$. Consequently
+\[
+                     2^{m-1}\le A^{m-1}\le (2m)^d\le(2m)^{n-2}.
+\]
+Set $L=\log_2 m$. By \eqref{eq:gap}, $L>n\ge4$. Taking logarithms yields
+\[
+    m-1\le (n-2)(1+L)<L^2-L-2<m-1,
+\]
+since $L^2\le2^L=m$ for $L\ge4$ (the ratio $2^L/L^2$ is increasing there). This proves disjointness and uniqueness.
+
+For completeness, write the boundary as $r(t)$ with $r'(t)=\rho(t)(-\sin t,\cos t)$. The chord from $r(t-\delta)$ to $r(t+\delta)$ must be parallel to the tangent at normal angle $t$. Its normal component vanishes precisely when
+\[
+                 \int_{-\delta}^{\delta}\rho(t+s)\sin s\,ds=0
+                 \qquad\text{for every }t .
+\]
+Its tangent component is positive because $\cos s>0$. Closure eliminates frequency one. For $k\ge2$ the Fourier multiplier vanishes exactly when
+$\sin((k-1)\delta)/(k-1)=\sin((k+1)\delta)/(k+1)$, equivalently \eqref{eq:tan} with index $k$. Only one positive frequency can survive. Positivity gives the asserted range of $\lambda$. Conversely each displayed radius has vanishing first harmonic, hence integrates to a closed strictly convex curve, and satisfies the chord condition. The ratio of the harmonic amplitude to the mean recovers $\lambda$.
+\end{proof}
+
+Equivalently, up to nonzero constants, the polynomial gcd for distinct indices $m,n>1$ is
+\[
+             \gcd(P_m,P_n)=(X-1)^3
+             \begin{cases}X+1&\text{if both indices are odd},\\1&\text{otherwise}.\end{cases}
+\]
+The corresponding derivatives of Chebyshev polynomials of the second kind, $U'_{m-1}$ and $U'_{n-1}$, have no common nonzero root, since $U_{k-1}(\cos t)=\sin(kt)/\sin t$.
+
+\newpage
+\section{Two examples}
+For indices four and five, removing the trivial factors leaves
+\[
+     F_4(X)=3X^2+4X+3,\qquad F_5(X)=2X^2+X+2.
+\]
+In the first case $\cos(2\delta)=-2/3$, in the second $\cos(2\delta)=-1/4$. The integer $J$ used in the proof, evaluated at the original index, is $162=2\cdot3^4$ for $F_4$ and $32=2^5$ for $F_5$. Thus the exact divisibility occurs both at an odd prime and at two.
+\begin{center}
+\begin{tikzpicture}[scale=1.04]
+\foreach \k/\D/\xshiftv in {4/65.90515745/0,5/52.23875609/6.4}{
+\begin{scope}[shift={(\xshiftv,0)}]
+\begin{scope}[scale=1.95,declare function={
+hh(\t)=1+0.88/(1-\k*\k)*cos(\k*\t);
+dh(\t)=-0.88*\k/(1-\k*\k)*sin(\k*\t);
+xx(\t)=hh(\t)*cos(\t)-dh(\t)*sin(\t);
+yy(\t)=hh(\t)*sin(\t)+dh(\t)*cos(\t);}]
+\filldraw[fill=ink!4,draw=ink,line width=1.1pt] plot[domain=0:360,samples=181,variable=\t,smooth] ({xx(\t)},{yy(\t)}) -- cycle;
+\foreach \j in {0,...,6}{
+\pgfmathsetmacro{\a}{13+2*\j*\D}
+\pgfmathsetmacro{\b}{\a+2*\D}
+\draw[ink!45,line width=.58pt] ({xx(\a)},{yy(\a)}) -- ({xx(\b)},{yy(\b)});
+}
+\pgfmathsetmacro{\b}{13+2*\D}
+\draw[rust,line width=1.4pt,->] ({xx(13)},{yy(13)}) -- ({xx(\b)},{yy(\b)});
+\foreach \a in {13,\b}{
+\draw[rust,thin] ({xx(\a)+.28*sin(\a)},{yy(\a)-.28*cos(\a)})--({xx(\a)-.28*sin(\a)},{yy(\a)+.28*cos(\a)});
+\fill[rust] ({xx(\a)},{yy(\a)}) circle(1pt);}
+\end{scope}
+\node[ink] at (0,-2.45) {\ifnum\k=4 $n=4,\quad\tan\delta=\sqrt5$\else $n=5,\quad\tan\delta=\sqrt{5/3}$\fi};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{Figure 1.} Seven successive chords of the two tables, with $R=1$, $\lambda=0.88$ and $t_0=0$. The first chord and the two endpoint tangents are highlighted. Each collision advances the normal angle by $2\delta$. The curves use the support function
+\[
+ h(t)=1+\frac{\lambda\cos(nt)}{1-n^2},\qquad
+ r(t)=h(t)(\cos t,\sin t)+h'(t)(-\sin t,\cos t),
+\]
+so that $h+h''=\rho$. Each angle selects just one of these two harmonics.
+
+\note
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Bi} M. Bialy. Billiard characterization of spheres. \arx{1807.07712} (2018).
+\bibitem{B} A. Borisov, M. Filaseta, T. Lam and O. Trifonov. Classes of polynomials having only one non-cyclotomic irreducible factor. \emph{Acta Arith.} \textbf{90} (1999), 121--153. \doi{10.4064/aa-90-2-121-153}.
+\bibitem{C} V. Cyr. A number theoretic question arising in the geometry of plane curves and in billiard dynamics. \emph{Proc. Amer. Math. Soc.} \textbf{140} (2012), 3035--3040. \doi{10.1090/S0002-9939-2012-11258-4}.
+\bibitem{FR} G. C. G. Ferreira and S. Ribas. Arithmetic properties of arguments of algebraic numbers on the unit circle. \arx{2602.23597} (2026).
+\bibitem{G} E. Gutkin. Capillary floating and the billiard ball problem. \emph{J. Math. Fluid Mech.} \textbf{14} (2012), 363--382. \doi{10.1007/s00021-011-0071-0}. Numbering follows \arx{1012.2448}.
+\end{thebibliography}
+\endgroup
+\end{document}
