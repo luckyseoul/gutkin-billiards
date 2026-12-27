@@ -63,7 +63,7 @@ pdfauthor={Nicholas Perry},pdfsubject={Mathematical billiards and capillary floa
 \href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\quad$\cdot$\quad 26 December 2026}
 \end{center}
 \begin{abstract}
-For a fixed $0<\delta<\pi/2$ there is at most one integer $n>1$ such that $\tan(n\delta)=n\tan\delta$. This proves the two equivalent conjectures in \S8.2 of Gutkin's work on capillary floating. A putative common root of two polynomials has all its complex conjugates on the unit circle. At a suitable prime exactly one conjugate lies outside the unit disc. Following that conjugate in both equations forces the indices far apart, while the product over all conjugates rules out such a separation.
+We give a direct proof of the uniqueness of the index $n>1$ in $\tan(n\delta)=n\tan\delta$ for $0<\delta<\pi/2$. A common nontrivial root would have one conjugate outside the $p$-adic unit disc at a suitable prime. Comparing the two indices there forces a separation that the complex conjugates rule out. This recovers the single-mode classification without assuming irreducibility.
 \end{abstract}
 
 \section{The shape of the table}
@@ -82,9 +82,11 @@ If there is none, only discs have the stated property. Otherwise $n\ge4$ and the
 where $t$ is the outward normal angle. Up to similarity, only $\lambda$ varies.
 \end{theorem}
 
-Gutkin \cite[Theorem 1 and Lemma 2]{G} proved the Fourier criterion for such tables. His Conjectures 1 and 2 ask whether two distinct indices can occur at one angle, in polynomial and trigonometric form respectively. The resulting single-mode classification was conditional in \cite[\S9]{G}. His correspondence with planar capillary floating gives the same restriction in the Finn--Young problem at contact angle $\pi-\delta$.
+Gutkin \cite[Theorem 1 and Lemma 2]{G} proved the Fourier criterion. His Conjectures 1 and 2 express disjointness in polynomial and trigonometric form. Following his convention after Corollary~6, the polynomial assertion excludes $\pm1$. His conditional classification \cite[\S9]{G} also applies to capillary floating at contact angle $\pi-\delta$.
 
-Borisov, Filaseta, Lam and Trifonov \cite{B} trace the common-root question to 1991. They give the unit-circle argument, study the exceptional $p$-adic roots in their factorization analysis and prove a stronger irreducibility statement for a density-one set of indices. Gutkin \cite[Proposition 7]{G} deduces disjointness for almost all pairs. Cyr \cite{C} excludes rational $\delta/\pi$ for $0<\delta<\pi/2$, settling the third conjecture in the geometric range. Bialy \cite[p.~1]{Bi} restates the uniqueness conjecture. Ferreira and Ribas \cite{FR} prove that each such $\delta/(2\pi)$ is transcendental and Diophantine. Here we compare two indices at the \emph{same} exceptional conjugate and use the product over its orbit. The general irreducibility conjecture lies outside the scope of this argument.
+Borisov, Filaseta, Lam and Trifonov \cite{B} studied the exceptional $p$-adic roots and proved irreducibility of the reduced polynomials for a density-one set of indices. Gutkin \cite[Proposition 7]{G} deduced disjointness for almost all pairs. Cyr \cite{C} excluded rational $\delta/\pi$. Bialy \cite{Bi} restated the conjecture. Ferreira and Ribas \cite{FR} proved that $\delta/(2\pi)$ is transcendental and Diophantine for each solution.
+
+Xie's earlier preprint \cite[Theorem~2.2 and Corollaries~8.7, 8.9]{Xie} gives the irreducibility result for every index $N\ge4$ and deduces disjointness and the geometric classification. His Lemma~2.3 gives a stronger factor evaluation than the divisibility $A^m\mid J$ used below for a proper factor. Here we compare two indices at the same exceptional conjugate to force $m-n\ge A^n$. The resulting direct proof requires no irreducibility theorem for the reduced polynomials.
 
 \newpage
 \section{The common-root obstruction}
@@ -98,7 +100,7 @@ These are primitive versions of Gutkin's polynomials. For $z=e^{2it}$,
  &=(k-1)\sin((k+1)t)-(k+1)\sin((k-1)t)\\
  &=2(k\cos(kt)\sin t-\sin(kt)\cos t).
 \end{align*}
-Thus a root with $0<t<\pi/2$ is exactly a solution of \eqref{eq:tan} for index $k$.
+If $\cos(kt)=0$ and $0<t<\pi/2$, the last expression cannot vanish. Thus a root with $0<t<\pi/2$ is exactly a solution of \eqref{eq:tan} for index $k$.
 
 \begin{lemma}\label{lem:arch}
 All roots of $P_k$ have modulus one. The root $1$ has multiplicity three. The root $-1$ occurs only for odd $k$ and is then simple. Every other root has a primitive minimal polynomial with positive leading coefficient $A\ge2$ and degree $d\le k-2$.
@@ -208,14 +210,48 @@ yy(\t)=hh(\t)*sin(\t)+dh(\t)*cos(\t);}]
 \]
 so that $h+h''=\rho$. Each angle selects just one of these two harmonics.
 
+\section{A finite irreducibility certificate for the billiard polynomials}
+We check the indices $4\le N\le1000$ using factor evaluations as in Xie \cite[Lemmas 2.3--2.4]{Xie}. We derive all the tests below. The general disjointness proof does not use this computation.
+
+Set $e=N\bmod 2$, $L=a_N$, $M=b_N$, $D=(N-2-e)/2$ and $W=(L+M)^2$. Write
+\[
+ R=\frac{P_N}{(X-1)^3(X+1)^e},\qquad
+ U=R(-1)=\begin{cases}N/2&e=0,\\ LM/2&e=1,\end{cases}\qquad
+ E=\begin{cases}N/2&e=0,\\ 1&e=1.\end{cases}
+\]
+Evaluation at $-1$ uses $P'_N(-1)$ for odd $N$. For a polynomial $F$ put $T_F=L^{\deg F}F(M/L)$. Cancellation of the top two terms gives
+\[
+ T_R=L^N (M+L)^{1-e}/(M-L)^2=L^N E,\qquad \gcd(E,L)=1.
+\]
+In particular $v_q(T_R)=Nv_q(L)$ for every prime $q\mid L$.
+
+Suppose $R=FG$ is a proper integral factorization with positive leading coefficients $a\le b$. Both exceed one by Lemma~\ref{lem:arch}. We have $ab=L$ and $\gcd(a,b)=1$, since a common prime would divide the two top coefficients of $P_N$. The roots of each factor occur in nonreal conjugate pairs of product one. Thus both factors are reciprocal of degrees $2d$ and $2(D-d)$, with $1\le d<D$. The positive integers $u=F(-1)$ and $v=G(-1)$ satisfy $uv=U$.
+
+For $q\mid a$ prime we have $T_G\equiv bM^{2(D-d)}\not\equiv0\pmod q$, and likewise with the factors interchanged. Allocating the prime powers of $L^N$ therefore gives
+\[
+ T_F=a^N s,\qquad T_G=b^N t,\qquad st=E,\qquad s,t\in\Z_{>0}.
+\]
+Differentiating $F(X)=X^{2d}F(1/X)$ gives $F'(-1)=-du$. Hence $(X+1)^2$ divides $F(X)-u(-X)^d$ in $\Z[X]$. Evaluating at $M/L$ and clearing denominators gives the first test below. Retaining only the constant term of $F$ modulo $M$ gives the second, since $\gcd(a,M)=1$.
+\[
+ u\equiv a^N s(-LM)^{-d}\pmod W,\qquad a^{N-1}s\equiv L^{2d}\pmod M.
+\]
+Here $\gcd(LM,W)=1$ and $1\le u,v\le U<W$, so the first residue determines $u$ exactly. Finally each conjugate pair $z,\bar z$ of roots of $F$ contributes
+\[
+ |M-Lz|^2=(M-L)^2+LM|1-z|^2>LM|1-z|^2.
+\]
+Multiplying gives $a^N s>(LM)^d F(1)\ge(LM)^d$. All three tests apply to $G$ with $(a,d,s,u)$ replaced by $(b,D-d,t,v)$.
+
+The program \texttt{check\_factors.py} enumerates the $897{,}791$ tuples $(N,a,d,s)$ with the stated range, degree and divisor conditions. Of these, $8{,}501$ satisfy $uv=U$ using the first residues. Just $21$ pass both tests modulo $M$, and none satisfies both strict size bounds. This certifies irreducibility throughout the stated finite range by Gauss's lemma.
+
 \note
-\begingroup\small
+\begingroup\small\raggedright
 \begin{thebibliography}{9}
 \bibitem{Bi} M. Bialy. Billiard characterization of spheres. \arx{1807.07712} (2018).
 \bibitem{B} A. Borisov, M. Filaseta, T. Y. Lam and O. Trifonov. Classes of polynomials having only one non-cyclotomic irreducible factor. \emph{Acta Arith.} \textbf{90} (1999), 121--153. \doi{10.4064/aa-90-2-121-153}.
 \bibitem{C} V. Cyr. A number theoretic question arising in the geometry of plane curves and in billiard dynamics. \emph{Proc. Amer. Math. Soc.} \textbf{140} (2012), 3035--3040. \doi{10.1090/S0002-9939-2012-11258-4}.
 \bibitem{FR} G. C. G. Ferreira and S. Ribas. Arithmetic properties of arguments of algebraic numbers on the unit circle. \arx{2602.23597} (2026).
 \bibitem{G} E. Gutkin. Capillary floating and the billiard ball problem. \emph{J. Math. Fluid Mech.} \textbf{14} (2012), 363--382. \doi{10.1007/s00021-011-0071-0}. Numbering follows \arx{1012.2448}.
+\bibitem{Xie} W. Xie. On Gutkin's irreducibility conjecture. Zenodo preprint, v1, 22 November 2026. \doi{10.5281/zenodo.24432644}.
 \end{thebibliography}
 \endgroup
 \end{document}

@@ -6,3 +6,6 @@ __pycache__/
 *.synctex.gz
 *.fdb_latexmk
 *.fls
+
+/check_gutkin_1000
+/check_gutkin_1000.exe
